@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaterTime 原型展示</title>
+    <style>
+        :root {
+            /* 海蓝科幻 - 明亮版 (Light Sea Sci-Fi) */
+            --primary-gradient: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+            --secondary-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --accent-color: #0072FF;
+            --bg-color: #F0F4F8;
+            --surface-color: #FFFFFF;
+            --text-main: #1A202C;
+            --text-secondary: #718096;
+            --shadow-soft: 0 10px 30px rgba(0, 114, 255, 0.15);
+            --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #E2E8F0;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(210,100%,76%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(190,100%,76%,1) 0, transparent 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevent body scroll */
+        }
+
+        /* 展示型外框 */
+        .presentation-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .presentation-info {
+            display: none; /* Mobile hidden */
+        }
+
+        @media (min-width: 1000px) {
+            .presentation-info {
+                display: block;
+                max-width: 300px;
+                color: #2D3748;
+            }
+            .presentation-info h1 {
+                font-size: 42px;
+                background: var(--primary-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 10px;
+            }
+            .presentation-info p {
+                line-height: 1.6;
+                color: var(--text-secondary);
+            }
+        }
+
+        /* Phone Frame */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background-color: var(--bg-color);
+            border-radius: 40px;
+            box-shadow: 
+                0 0 0 12px #1A202C,
+                0 0 0 14px #2D3748,
+                0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 32px;
+            background-color: #1A202C;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 100;
+        }
+
+        /* App Content */
+        .app-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #F0F4F8;
+            position: relative;
+        }
+
+        .status-bar {
+            height: 44px;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            padding-top: 10px;
+        }
+
+        /* Pages */
+        .page {
+            display: none; /* Important: Hide by default */
+            flex: 1;
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: flex; /* Only show active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* UI Elements */
+        h1, h2, h3 {
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+
+        /* Onboarding */
+        .onboarding-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .water-drop-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(45deg);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 16px;
+            font-size: 16px;
+            background: var(--surface-color);
+            transition: all 0.3s;
+            box-sizing: border-box;
+            color: var(--text-main);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(0, 114, 255, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Home */
+        .home-header {
+            margin-bottom: 30px;
+        }
+        
+        .home-header h1 {
+            font-size: 28px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .progress-ring {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff; /* Neumorphism */
+        }
+
+        .ring-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 15px solid #F0F4F8;
+            box-sizing: border-box;
+        }
+
+        .ring-fill {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 15px solid transparent;
+            border-top-color: #0072FF;
+            border-right-color: #00C6FF;
+            box-sizing: border-box;
+            transform: rotate(-45deg); /* Demo only */
+        }
+
+        .ring-content {
+            text-align: center;
+        }
+
+        .ring-percent {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .ring-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: #FFFFFF;
+            padding: 20px 10px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(149, 157, 165, 0.1);
+            border: 1px solid rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 100px; /* 固定高度，确保正方形感 */
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(149, 157, 165, 0.2);
+        }
+
+        .action-icon {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-icon svg {
+            width: 32px;
+            height: 32px;
+            transition: transform 0.3s ease;
+        }
+
+        .action-btn:hover .action-icon svg {
+            transform: scale(1.1);
+            filter: none; /* 移除阴影，保持清爽 */
+        }
+        
+        .action-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1A202C;
+        }
+
+        /* Nav Bar */
+        .nav-bar {
+            background: var(--surface-color);
+            padding: 20px 30px;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px; /* Safe area */
+        }
+
+        .nav-item {
+            color: #A0AEC0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-item svg {
+            width: 26px;
+            height: 26px;
+            margin-bottom: 6px;
+            fill: transparent;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            color: var(--accent-color);
+        }
+        
+        .nav-item.active svg {
+            fill: rgba(0, 114, 255, 0.1);
+            transform: translateY(-2px);
+            filter: drop-shadow(0 4px 8px rgba(0, 114, 255, 0.3));
+        }
+
+        /* Settings Toggle */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #F0F4F8;
+        }
+        
+        .toggle-switch {
+            width: 50px;
+            height: 28px;
+            background: #CBD5E0;
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.on {
+            background: var(--primary-gradient);
+        }
+
+        .toggle-knob {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .toggle-switch.on .toggle-knob {
+            left: 24px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation-wrapper">
+        <div class="presentation-info">
+            <h1>WaterTime</h1>
+            <p>智能喝水助手</p>
+            <p>基于您的身体数据，<br>科学定制每日饮水计划。</p>
+            <p style="margin-top: 40px; font-size: 14px; opacity: 0.6;">Designed for React Native</p>
+        </div>
+
+        <div class="phone-frame">
+            <div class="notch"></div>
+            
+            <div class="app-content">
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <span>5G</span>
+                </div>
+
+                <!-- 1. Onboarding -->
+                <div id="page-onboarding" class="page active">
+                    <div class="onboarding-container">
+                        <div class="water-drop-logo"></div>
+                        <h2 style="margin-bottom: 10px;">定制计划</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 40px;">完善信息以获取精准建议</p>
+
+                        <div class="input-group">
+                            <label>体重 (KG)</label>
+                            <input type="number" value="65">
+                        </div>
+
+                        <div class="input-group">
+                            <label>身高 (CM)</label>
+                            <input type="number" value="175">
+                        </div>
+
+                        <div class="input-group">
+                            <label>特殊健康状况</label>
+                            <select>
+                                <option>无</option>
+                                <option>肾结石 (推荐多喝水)</option>
+                                <option>痛风</option>
+                                <option>高血脂</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group" style="display: flex; gap: 10px;">
+                            <div style="flex:1">
+                                <label>起床</label>
+                                <input type="time" value="08:00">
+                            </div>
+                            <div style="flex:1">
+                                <label>睡觉</label>
+                                <input type="time" value="23:00">
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" onclick="goToHome()">生成计划</button>
+                    </div>
+                </div>
+
+                <!-- 2. Home -->
+                <div id="page-home" class="page">
+                    <div class="home-header">
+                        <p style="color: var(--text-secondary); font-size: 14px;">Hi, 早上好</p>
+                        <h1>今日目标完成度</h1>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-ring">
+                            <div class="ring-bg"></div>
+                            <div class="ring-fill"></div>
+                            <div class="ring-content">
+                                <div class="ring-percent">60<span style="font-size: 24px;">%</span></div>
+                                <div class="ring-text">1200 / 2000 ml</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 20px; font-size: 18px;">快速记录</h3>
+                    <div class="quick-actions">
+                        <div class="action-btn" onclick="addWater(200)">
+                            <div class="action-icon">
+                                <!-- 极简水杯 -->
+                                <svg viewBox="0 0 32 32" width="32" height="32">
+                                    <path d="M8 4h16l-2.5 22a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2L8 4z" fill="#E1F5FE" />
+                                    <path d="M8.5 12h15" stroke="#B3E5FC" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M9 16h14l-1.5 10h-11L9 16z" fill="#81D4FA" opacity="0.5"/>
+                                </svg>
+                            </div>
+                            <div class="action-label">200ml</div>
+                        </div>
+                        <div class="action-btn" onclick="addWater(350)">
+                            <div class="action-icon">
+                                <!-- 极简咖啡杯 -->
+                                <svg viewBox="0 0 32 32" width="32" height="32">
+                                    <circle cx="16" cy="18" r="9" fill="#8D6E63"/>
+                                    <ellipse cx="16" cy="18" rx="7" ry="4" fill="#6D4C41"/>
+                                    <path d="M24 16h2a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-1" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
+                                    <path d="M12 10c0-2 1-3 1-3" stroke="#D7CCC8" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M16 9c0-2 1-3 1-3" stroke="#D7CCC8" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M20 10c0-2 1-3 1-3" stroke="#D7CCC8" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="action-label">350ml</div>
+                        </div>
+                        <div class="action-btn" onclick="addWater(500)">
+                            <div class="action-icon">
+                                <!-- 极简饮料杯 -->
+                                <svg viewBox="0 0 32 32" width="32" height="32">
+                                    <path d="M10 10h12l-1.5 18a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2L10 10z" fill="#F8BBD0"/>
+                                    <rect x="9" y="8" width="14" height="4" rx="1" fill="#EC407A"/>
+                                    <path d="M18 8V4l-2-2" stroke="#EC407A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                </svg>
+                            </div>
+                            <div class="action-label">500ml</div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 25px; display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <div style="font-weight: 600;">下次提醒</div>
+                            <div style="color: var(--text-secondary); font-size: 13px;">10:30 AM</div>
+                        </div>
+                        <div style="width: 40px; height: 40px; background: #FFF3E0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-color);">
+                            <!-- 彩色铃铛图标 -->
+                            <svg viewBox="0 0 48 48" width="28" height="28">
+                                <path d="M24 4c-7 0-11 5-11 12v6l-4 6v2h30v-2l-4-6v-6c0-7-4-12-11-12z" fill="#FFB74D"/>
+                                <path d="M24 40c2.5 0 4.5-2 4.5-4h-9c0 2 2 4 4.5 4z" fill="#F57C00"/>
+                                <path d="M24 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" fill="#FFB74D"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Settings (Simplified for demo) -->
+                <div id="page-settings" class="page">
+                    <h2 style="margin-bottom: 30px;">设置</h2>
+                    
+                    <div class="card">
+                        <div class="toggle-row">
+                            <span>开启智能提醒</span>
+                            <div class="toggle-switch on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+                        </div>
+                        <div class="toggle-row">
+                            <span>声音</span>
+                            <div class="toggle-switch on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+                        </div>
+                        <div class="toggle-row" style="border: none;">
+                            <span>震动</span>
+                            <div class="toggle-switch" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="toggle-row">
+                            <span>单位 (ml/oz)</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">ml</span>
+                        </div>
+                        <div class="toggle-row" style="border: none;">
+                            <span>重置数据</span>
+                            <span style="color: #FC8181;">重置</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nav Bar -->
+                <div id="nav-bar" class="nav-bar" style="display: none;">
+                    <div class="nav-item active" onclick="switchTab('home', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        <span style="font-size: 10px; font-weight: 600;">首页</span>
+                    </div>
+                    <div class="nav-item" onclick="switchTab('stats', this)">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span style="font-size: 10px; font-weight: 600;">统计</span>
+                    </div>
+                    <div class="nav-item" onclick="switchTab('settings', this)">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        <span style="font-size: 10px; font-weight: 600;">设置</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            document.getElementById('page-onboarding').classList.remove('active');
+            document.getElementById('page-home').classList.add('active');
+            document.getElementById('nav-bar').style.display = 'flex';
+        }
+
+        function switchTab(tab, el) {
+            if (tab === 'stats') {
+                alert('统计页面暂未展示'); // Demo simplification
+                return;
+            }
+
+            // Update Tabs
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+
+            // Update Pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page-' + tab).classList.add('active');
+        }
+
+        function addWater(amount) {
+            const ring = document.querySelector('.progress-ring');
+            ring.style.transform = 'scale(1.05)';
+            setTimeout(() => ring.style.transform = 'scale(1)', 200);
+            
+            // Just visual feedback for prototype
+            const percentEl = document.querySelector('.ring-percent');
+            let current = parseInt(percentEl.innerText);
+            if(current < 100) {
+                percentEl.innerHTML = (current + 10) + '<span style="font-size: 24px;">%</span>';
+            }
+        }
+    </script>
+</body>
+</html>

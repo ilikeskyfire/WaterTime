@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x817e;&#x8baf;&#x5e94;&#x7528;&#x5b9d;&#x53d1;&#x5e03;&#x6307;&#x5357; &lpar;Tencent App Store Publishing Guide&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="腾讯应用宝发布指南-tencent-app-store-publishing-guide">腾讯应用宝发布指南 (Tencent App Store Publishing Guide)</h1>
+<p>本指南将协助你将 <strong>水时刻 (WaterTime)</strong> 发布到腾讯应用宝。应用宝是中国最大的安卓应用商店之一，发布流程相对规范。</p>
+<h2 id="1-准备工作-prerequisites">1. 准备工作 (Prerequisites)</h2>
+<p>在开始之前，请确保你拥有以下资料：</p>
+<h3 id="11-开发者账号">1.1 开发者账号</h3>
+<ul>
+<li>访问 <strong><a href="https://open.qq.com/">腾讯开放平台 (open.qq.com)</a></strong>。</li>
+<li>注册并登录账号（可以使用 QQ 或微信登录）。</li>
+<li><strong>完成开发者资质认证</strong>：
+<ul>
+<li><strong>个人开发者</strong>：需要身份证正反面照片、手持身份证照片、银行卡信息（用于实名认证）。</li>
+<li><strong>企业开发者</strong>：需要营业执照、法人身份证、对公账户等。</li>
+<li><em>注意：审核通常需要 1-3 个工作日。</em></li>
+</ul>
+</li>
+</ul>
+<h3 id="12-必备资质文件-重要">1.2 必备资质文件 (重要)</h3>
+<p>国内应用商店（包括应用宝）目前<strong>强制要求</strong>提供以下资质，否则无法上架：</p>
+<ul>
+<li><strong>《计算机软件著作权登记证书》（简称“软著”）</strong>：这是最关键的文件。如果你还没有，需要去中国版权保护中心申请，或找代理机构办理（通常需要 1-30 天不等，取决于加急程度）。</li>
+<li><strong>ICP 备案</strong>：如果是涉及联网的应用，建议有对应的官网并进行 ICP 备案（部分情况下可选，但强烈建议有）。</li>
+<li><strong>隐私政策网址</strong>：你需要一个可公开访问的网页链接，展示你的隐私政策。</li>
+</ul>
+<h3 id="13-应用素材">1.3 应用素材</h3>
+<ul>
+<li><strong>应用图标 (Icon)</strong>：512x512 px，PNG 格式，圆角或方角（平台会自动处理），小于 200KB。</li>
+<li><strong>应用截图</strong>：
+<ul>
+<li>至少 4 张，建议 5 张。</li>
+<li>尺寸建议：1080x1920 (竖屏)。</li>
+<li>内容：展示 App 的核心功能（如首页、统计页、设置页、提醒通知效果）。</li>
+<li><em>提示：不能包含顶部状态栏（电量、时间等），截图内容必须清晰。</em></li>
+</ul>
+</li>
+<li><strong>应用简介</strong>：
+<ul>
+<li><strong>一句话简介</strong>：10-20 字，吸引人点击。例如：“您的智能喝水管家，健康生活每一天。”</li>
+<li><strong>详细描述</strong>：50-500 字，详细介绍功能点（自定义提醒、数据统计、健康建议等）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="2-准备安装包-apk">2. 准备安装包 (APK)</h2>
+<p>你已经生成了正式的签名安装包，文件位置在：<br>
+<code>D:\project\Works\WaterTime\WaterTimeApp\android\app\build\outputs\apk\release\app-release.apk</code></p>
+<ul>
+<li><strong>注意</strong>：应用宝可能要求安装包进行<strong>加固</strong>（360加固、腾讯乐固等），以提高安全性。</li>
+<li>腾讯开放平台通常提供“腾讯云加固”服务，你可以在上传 APK 后选择在线加固，或者下载加固工具处理后再上传。</li>
+</ul>
+<h2 id="3-发布流程-step-by-step">3. 发布流程 (Step-by-Step)</h2>
+<h3 id="第一步创建应用">第一步：创建应用</h3>
+<ol>
+<li>登录 <a href="https://op.open.qq.com/">腾讯开放平台管理中心</a>。</li>
+<li>点击 <strong>“创建应用”</strong> -&gt; 选择 <strong>“安卓应用” (Android)</strong> -&gt; <strong>“软件”</strong>。</li>
+<li>填写应用名称：<strong>水时刻</strong>。</li>
+<li>填写应用包名：<code>com.watertimeapp</code> (这个必须与代码中的 <code>applicationId</code> 一致)。</li>
+<li>选择应用分类：<strong>健康/运动</strong> -&gt; <strong>健康管理</strong>。</li>
+</ol>
+<h3 id="第二步上传安装包">第二步：上传安装包</h3>
+<ol>
+<li>在“安装包上传”区域，点击上传你的 <code>app-release.apk</code>。</li>
+<li>平台会自动解析包名、版本号 (v1.0.0) 和签名信息。</li>
+<li><strong>签名校验</strong>：确保你妥善保管了你的 <code>my-release-key.keystore</code> 文件，以后更新版本必须使用同一个签名文件，否则无法覆盖安装。</li>
+</ol>
+<h3 id="第三步填写基础信息">第三步：填写基础信息</h3>
+<ol>
+<li>上传 <strong>应用图标</strong>。</li>
+<li>上传 <strong>应用截图</strong>。</li>
+<li>填写 <strong>一句话简介</strong> 和 <strong>详细描述</strong>。</li>
+<li>填写 <strong>新版特性</strong>（如果是首次发布，可以写“全新上线，欢迎体验”）。</li>
+</ol>
+<h3 id="第四步上传资质证明">第四步：上传资质证明</h3>
+<ol>
+<li>在“版权证明”或“资质信息”栏目。</li>
+<li>上传你的 <strong>《软件著作权登记证书》</strong> 扫描件/电子版。</li>
+<li>如果有其他证书（如 ICP 备案号），也一并填写。</li>
+</ol>
+<h3 id="第五步隐私合规-非常重要">第五步：隐私合规 (非常重要)</h3>
+<ol>
+<li>填写 <strong>隐私政策 URL</strong>。</li>
+<li><strong>应用内隐私弹窗</strong>：确保用户第一次打开 App 时，会弹出隐私政策同意框（我们的 App 启动页通常需要补全这个逻辑，如果目前没有，审核可能会被打回）。
+<ul>
+<li><em>检查点：App 是否在用户点击“同意”之前就收集了 Mac 地址或 IMEI？（React Native 的一些库可能会自动收集，需要注意）。</em></li>
+</ul>
+</li>
+</ol>
+<h3 id="第六步提交审核">第六步：提交审核</h3>
+<ol>
+<li>检查所有信息无误后，点击 <strong>“提交审核”</strong>。</li>
+<li>审核周期通常为 1-3 个工作日。</li>
+<li>关注短信或邮件通知。</li>
+</ol>
+<h2 id="4-常见被拒原因及对策">4. 常见被拒原因及对策</h2>
+<ul>
+<li><strong>原因 1：缺少软著</strong>
+<ul>
+<li><em>对策</em>：必须办理，无法绕过。</li>
+</ul>
+</li>
+<li><strong>原因 2：隐私政策不合规</strong>
+<ul>
+<li><em>对策</em>：确保 App 启动时有明显的隐私弹窗；确保隐私政策内容包含了所有使用的第三方 SDK（如 Notifee, AsyncStorage 等）的隐私声明。</li>
+</ul>
+</li>
+<li><strong>原因 3：功能过于简单</strong>
+<ul>
+<li><em>对策</em>：强调 App 的特色（如智能算法、本地化存储、无广告等）。</li>
+</ul>
+</li>
+<li><strong>原因 4：截图与实际不符</strong>
+<ul>
+<li><em>对策</em>：确保截图就是 App 现在的样子，不要使用过度渲染的设计图。</li>
+</ul>
+</li>
+</ul>
+<p>祝发布顺利！</p>
+
+            
+            
+        </body>
+        </html>

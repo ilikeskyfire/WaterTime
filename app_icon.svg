@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0F7FA" />
+    </linearGradient>
+
+    <!-- Drop Main Gradient (3D effect) -->
+    <radialGradient id="dropGrad" cx="30%" cy="30%" r="80%" fx="20%" fy="20%">
+      <stop offset="0%" stop-color="#4FC3F7" />
+      <stop offset="50%" stop-color="#039BE5" />
+      <stop offset="100%" stop-color="#01579B" />
+    </radialGradient>
+
+    <!-- Drop Highlight -->
+    <linearGradient id="highlightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Ring Gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#B3E5FC" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Shadow -->
+    <filter id="dropShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20" />
+      <feOffset dx="10" dy="20" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.4" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Shape (Rounded Square) -->
+  <rect x="0" y="0" width="1024" height="1024" rx="240" ry="240" fill="url(#bgGrad)" />
+
+  <!-- Main Content Group: Tilted for dynamism -->
+  <g transform="translate(512, 540) rotate(-15)">
+    
+    <!-- Drop Shadow (Bottom) -->
+    <ellipse cx="0" cy="380" rx="200" ry="60" fill="#000000" opacity="0.2" filter="url(#dropShadow)" />
+
+    <!-- Water Drop Shape -->
+    <path d="M0,-420 C-260,-100 -380,100 -380,260 C-380,470 -210,640 0,640 C210,640 380,470 380,260 C380,100 260,-100 0,-420 Z" 
+          fill="url(#dropGrad)" 
+          filter="url(#dropShadow)" />
+
+    <!-- Glossy Highlight (Top Left) -->
+    <path d="M-100,-250 Q-240,-100 -260,150 Q-260,100 -200,-50 Q-150,-200 -100,-250 Z" 
+          fill="url(#highlightGrad)" opacity="0.8" />
+    
+    <!-- Secondary Highlight (Top Right smaller) -->
+    <ellipse cx="150" cy="-100" rx="40" ry="80" transform="rotate(20)" fill="#FFFFFF" opacity="0.4" />
+
+    <!-- Time Element: Floating Ring -->
+    <!-- Front part of the ring -->
+    <path d="M-420,260 A420,120 0 0,0 420,260" 
+          fill="none" stroke="url(#ringGrad)" stroke-width="40" stroke-linecap="round" />
+    <!-- Back part of the ring (behind drop, so drawn first? No, we want it to look like it encircles. Let's cheat with layering) -->
+    <!-- Actually, let's put the clock HANDS inside the drop to signify 'Time in Water' -->
+
+    <!-- Clock Face Markings (Subtle) -->
+    <g opacity="0.4">
+        <rect x="-10" y="-300" width="20" height="60" rx="10" fill="#FFFFFF" /> <!-- 12 -->
+        <rect x="-10" y="240" width="20" height="60" rx="10" fill="#FFFFFF" />  <!-- 6 -->
+        <rect x="240" y="-10" width="60" height="20" rx="10" fill="#FFFFFF" />  <!-- 3 -->
+        <rect x="-300" y="-10" width="60" height="20" rx="10" fill="#FFFFFF" /> <!-- 9 -->
+    </g>
+
+    <!-- Clock Hands (Center of Drop's bulbous part ~ y=260? No, center is roughly 0, 200) -->
+    <g transform="translate(0, 200)">
+        <circle cx="0" cy="0" r="30" fill="#FFFFFF" />
+        <!-- Hour Hand (Pointing roughly 10 o'clock) -->
+        <rect x="-20" y="-180" width="40" height="200" rx="20" fill="#FFFFFF" transform="rotate(-60)" />
+        <!-- Minute Hand (Pointing roughly 2 o'clock) -->
+        <rect x="-15" y="-280" width="30" height="300" rx="15" fill="#FFFFFF" opacity="0.8" transform="rotate(45)" />
+    </g>
+
+    <!-- Splash / Motion droplets -->
+    <circle cx="350" cy="-200" r="40" fill="#4FC3F7" opacity="0.8" />
+    <circle cx="420" cy="-120" r="25" fill="#039BE5" opacity="0.6" />
+
+  </g>
+</svg>

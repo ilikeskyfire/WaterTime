@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x6c34;&#x65f6;&#x523b; &lpar;WaterTime&rpar; &#x5e94;&#x7528;&#x53d1;&#x5e03;&#x6307;&#x5357;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="水时刻-watertime-应用发布指南">水时刻 (WaterTime) 应用发布指南</h1>
+<p>本文档详细介绍了如何将 <strong>水时刻</strong> App 发布到 Google Play 及国内各大安卓应用商店（华为、小米、OPPO、VIVO、腾讯应用宝等）。</p>
+<h2 id="-1-核心发布文件">📂 1. 核心发布文件</h2>
+<p>在开始之前，请确保你已经拥有以下文件（这些文件已在项目中生成）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">文件类型</th>
+<th style="text-align:left">路径</th>
+<th style="text-align:left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>通用安装包 (APK)</strong></td>
+<td style="text-align:left"><code>WaterTimeApp/android/app/build/outputs/apk/release/app-release.apk</code></td>
+<td style="text-align:left">用于国内所有应用商店、官网下载</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>App Bundle (AAB)</strong></td>
+<td style="text-align:left"><code>WaterTimeApp/android/app/build/outputs/bundle/release/app-release.aab</code></td>
+<td style="text-align:left"><strong>仅用于 Google Play</strong> (必须)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>签名密钥 (Keystore)</strong></td>
+<td style="text-align:left"><code>WaterTimeApp/android/app/my-upload-key.keystore</code></td>
+<td style="text-align:left"><strong>[重要]</strong> 身份凭证，千万不要丢失，否则无法更新 App</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-2-准备工作清单">🛠 2. 准备工作清单</h2>
+<p>在注册开发者账号前，请准备好以下资料：</p>
+<ol>
+<li><strong>App 图标</strong>: 512x512 像素，PNG 格式（高保真）。</li>
+<li><strong>应用截图</strong>: 3-5 张手机运行截图（首页、统计页、设置页等），建议尺寸 1080x1920。</li>
+<li><strong>应用简介</strong>:
+<ul>
+<li><strong>一句话简介</strong>: 简单明了，如“您的贴身喝水管家”。</li>
+<li><strong>详细描述</strong>: 介绍功能（智能提醒、离线统计、健康建议等）。</li>
+</ul>
+</li>
+<li><strong>隐私政策 URL</strong>: 必须提供一个网页链接，说明你如何处理用户数据。
+<ul>
+<li><em>提示</em>: 由于本项目仅使用本地存储 (AsyncStorage)，你可以声明“本应用不收集任何个人敏感信息，所有数据仅存储在用户设备本地”。</li>
+</ul>
+</li>
+<li><strong>软件著作权证书 (软著)</strong>: <strong>[国内商店必须]</strong> 发布到华为、小米等国内商店，必须提供《计算机软件著作权登记证书》。如果没有，需要去中国版权保护中心申请（或找代理）。</li>
+</ol>
+<hr>
+<h2 id="-3-发布到-google-play-国际海外">🚀 3. 发布到 Google Play (国际/海外)</h2>
+<p><strong>适用文件</strong>: <code>.aab</code></p>
+<ol>
+<li><strong>注册账号</strong>: 访问 <a href="https://play.google.com/console">Google Play Console</a>，支付 $25 (一次性) 注册开发者账号。</li>
+<li><strong>创建应用</strong>:
+<ul>
+<li>点击 <strong>Create app</strong>。</li>
+<li>填写 App Name (水时刻 / WaterTime)。</li>
+<li>选择 Default Language (中文或英文)。</li>
+<li>选择 App (非 Game) 和 Free (免费)。</li>
+</ul>
+</li>
+<li><strong>填写详情</strong>:
+<ul>
+<li><strong>Main Store Listing</strong>: 上传图标、截图、置顶大图 (1024x500)、填写描述。</li>
+<li><strong>App Content</strong>: 完成隐私政策、广告声明 (无广告)、受众分级 (全年龄) 等问卷。</li>
+</ul>
+</li>
+<li><strong>上传版本</strong>:
+<ul>
+<li>进入 <strong>Production</strong> -&gt; <strong>Create new release</strong>。</li>
+<li>上传 <code>app-release.aab</code> 文件。</li>
+<li>填写版本说明 (Release Notes)，如 &quot;Initial Release&quot;。</li>
+</ul>
+</li>
+<li><strong>发布</strong>: 检查无误后，点击 <strong>Start rollout to Production</strong>。审核通常需要 1-3 天。</li>
+</ol>
+<hr>
+<h2 id="-4-发布到国内应用商店">🇨🇳 4. 发布到国内应用商店</h2>
+<p><strong>适用文件</strong>: <code>.apk</code></p>
+<p>国内主要商店流程基本一致，以下是通用步骤：</p>
+<h3 id="41-主要平台">4.1 主要平台</h3>
+<ul>
+<li><strong>华为应用市场</strong>: <a href="https://developer.huawei.com/">developer.huawei.com</a></li>
+<li><strong>小米开放平台</strong>: <a href="https://dev.mi.com/">dev.mi.com</a></li>
+<li><strong>OPPO 开放平台</strong>: <a href="https://open.oppomobile.com/">open.oppomobile.com</a></li>
+<li><strong>VIVO 开放平台</strong>: <a href="https://dev.vivo.com.cn/">dev.vivo.com.cn</a></li>
+<li><strong>腾讯应用宝</strong>: <a href="https://open.tencent.com/">open.tencent.com</a></li>
+</ul>
+<h3 id="42-发布流程">4.2 发布流程</h3>
+<ol>
+<li><strong>实名认证</strong>: 注册账号后，需要上传身份证（个人开发者）或 营业执照（企业开发者）进行验证。</li>
+<li><strong>创建应用</strong>: 点击“发布应用”或“新建应用”。</li>
+<li><strong>上传安装包</strong>: 上传 <code>app-release.apk</code>。
+<ul>
+<li><em>注意</em>: 部分商店（如腾讯）可能会要求你使用他们的加固工具对 APK 进行加固，请按其提示操作。</li>
+</ul>
+</li>
+<li><strong>填写信息</strong>:
+<ul>
+<li>上传图标和截图。</li>
+<li><strong>关键步骤</strong>: 上传《软件著作权证书》扫描件。</li>
+<li>填写隐私政策文本或链接。</li>
+</ul>
+</li>
+<li><strong>提交审核</strong>: 国内审核较快，通常 24 小时内有结果。</li>
+</ol>
+<h3 id="43-常见问题-隐私合规">4.3 常见问题 (隐私合规)</h3>
+<p>国内商店对隐私合规检查非常严格。App 启动时必须：</p>
+<ol>
+<li><strong>先弹窗</strong>: 显示隐私政策弹窗。</li>
+<li><strong>后初始化</strong>: 用户点击“同意”后，才能进行 SDK 初始化（如我们用到的 Notifee 通知权限）。
+<ul>
+<li><em>当前代码逻辑</em>: 我们已经在 <code>Onboarding</code> 流程中请求权限，基本符合规范。如果审核被拒，可能需要加一个专门的“隐私协议”启动弹窗。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="-5-如何更新-app-版本">🔄 5. 如何更新 App 版本</h2>
+<p>当你开发了新功能需要更新时：</p>
+<ol>
+<li><strong>修改版本号</strong>:<br>
+打开 <code>WaterTimeApp/android/app/build.gradle</code> 文件：<pre><code class="language-gradle">defaultConfig {
+    ...
+    versionCode <span class="hljs-number">2</span>  <span class="hljs-comment">// 每次更新 +1 (整数)</span>
+    versionName <span class="hljs-string">&quot;1.1&quot;</span> <span class="hljs-comment">// 显示给用户的版本号</span>
+}
+</code></pre>
+</li>
+<li><strong>重新打包</strong>:<br>
+运行 <code>cd android &amp;&amp; gradlew assembleRelease bundleRelease</code>。</li>
+<li><strong>上传新包</strong>:<br>
+去各大商店后台，创建新版本并上传新的 APK/AAB 文件即可。</li>
+<li><strong>切记</strong>: <strong>绝对不能丢失</strong> <code>my-upload-key.keystore</code> 文件，也不要修改它的密码，否则你将无法更新同一个 App。</li>
+</ol>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>
